@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="MountaineeringService"
+             targetNamespace="http://example.com/mountaineering"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:tns="http://example.com/mountaineering"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://example.com/mountaineering">
+
+      <xsd:complexType name="Event">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:string"/>
+          <xsd:element name="routeName" type="xsd:string"/>
+          <xsd:element name="routeLengthKm" type="xsd:float"/>
+          <xsd:element name="altitudeDiffM" type="xsd:int"/>
+          <xsd:element name="shortDescription" type="xsd:string"/>
+          <xsd:element name="status" type="xsd:string"/>
+          <xsd:element name="date" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="createdAt" type="xsd:string"/>
+          <xsd:element name="updatedAt" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:element name="getEventByIdRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="getEventByIdResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="event" type="tns:Event"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="listEventsByStatusRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="status" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="listEventsByStatusResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="events" type="tns:Event" minOccurs="0" maxOccurs="unbounded"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="searchEventsByNameRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="query" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="searchEventsByNameResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="events" type="tns:Event" minOccurs="0" maxOccurs="unbounded"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="changeEventStatusRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="id" type="xsd:string"/>
+            <xsd:element name="newStatus" type="xsd:string"/>
+            <xsd:element name="completedDate" type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="changeEventStatusResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="event" type="tns:Event"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="getEventStatsRequest" type="xsd:anyType"/>
+      <xsd:element name="getEventStatsResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="totalEvents" type="xsd:int"/>
+            <xsd:element name="completedEvents" type="xsd:int"/>
+            <xsd:element name="activeEvents" type="xsd:int"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+    </xsd:schema>
+  </types>
+
+  <message name="getEventByIdRequest"><part name="parameters" element="tns:getEventByIdRequest"/></message>
+  <message name="getEventByIdResponse"><part name="parameters" element="tns:getEventByIdResponse"/></message>
+
+  <message name="listEventsByStatusRequest"><part name="parameters" element="tns:listEventsByStatusRequest"/></message>
+  <message name="listEventsByStatusResponse"><part name="parameters" element="tns:listEventsByStatusResponse"/></message>
+
+  <message name="searchEventsByNameRequest"><part name="parameters" element="tns:searchEventsByNameRequest"/></message>
+  <message name="searchEventsByNameResponse"><part name="parameters" element="tns:searchEventsByNameResponse"/></message>
+
+  <message name="changeEventStatusRequest"><part name="parameters" element="tns:changeEventStatusRequest"/></message>
+  <message name="changeEventStatusResponse"><part name="parameters" element="tns:changeEventStatusResponse"/></message>
+
+  <message name="getEventStatsRequest"><part name="parameters" element="tns:getEventStatsRequest"/></message>
+  <message name="getEventStatsResponse"><part name="parameters" element="tns:getEventStatsResponse"/></message>
+
+  <portType name="MountaineeringPortType">
+    <operation name="getEventById">
+      <input message="tns:getEventByIdRequest"/>
+      <output message="tns:getEventByIdResponse"/>
+    </operation>
+    <operation name="listEventsByStatus">
+      <input message="tns:listEventsByStatusRequest"/>
+      <output message="tns:listEventsByStatusResponse"/>
+    </operation>
+    <operation name="searchEventsByName">
+      <input message="tns:searchEventsByNameRequest"/>
+      <output message="tns:searchEventsByNameResponse"/>
+    </operation>
+    <operation name="changeEventStatus">
+      <input message="tns:changeEventStatusRequest"/>
+      <output message="tns:changeEventStatusResponse"/>
+    </operation>
+    <operation name="getEventStats">
+      <input message="tns:getEventStatsRequest"/>
+      <output message="tns:getEventStatsResponse"/>
+    </operation>
+  </portType>
+
+  <binding name="MountaineeringBinding" type="tns:MountaineeringPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="getEventById">
+      <soap:operation soapAction="getEventById"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="listEventsByStatus">
+      <soap:operation soapAction="listEventsByStatus"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="searchEventsByName">
+      <soap:operation soapAction="searchEventsByName"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="changeEventStatus">
+      <soap:operation soapAction="changeEventStatus"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="getEventStats">
+      <soap:operation soapAction="getEventStats"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="MountaineeringService">
+    <port name="MountaineeringPort" binding="tns:MountaineeringBinding">
+      <soap:address location="http://localhost:4001/wsdl"/>
+    </port>
+  </service>
+
+</definitions>

@@ -1,0 +1,37 @@
+{
+  "events": [
+    {
+      "id": "da3e316f-7a33-4cea-b688-427595d35a1e",
+      "routeName": "Shar Planina Trek",
+      "routeLengthKm": 12,
+      "altitudeDiffM": 800,
+      "shortDescription": "A scenic trek across Shar Planina",
+      "status": "active",
+      "date": "2025-09-15",
+      "createdAt": "2025-09-15T07:59:57.131Z",
+      "updatedAt": "2025-09-15T11:36:22.229Z"
+    },
+    {
+      "id": "86298e91-27f8-4a9d-a943-9682b82802a6",
+      "routeName": "Shar Planina Trek",
+      "routeLengthKm": 12,
+      "altitudeDiffM": 800,
+      "shortDescription": "A scenic trek across Shar Planina",
+      "status": "not_completed",
+      "date": "2025-09-01",
+      "createdAt": "2025-09-15T09:07:57.742Z",
+      "updatedAt": "2025-09-15T09:10:58.281Z"
+    },
+    {
+      "id": "37eb4869-9e82-4520-ad54-6e85989d2738",
+      "routeName": "Vrv Vodno",
+      "routeLengthKm": 3,
+      "altitudeDiffM": 1,
+      "shortDescription": "Climbing mount Vodno",
+      "status": "completed",
+      "date": "2025-09-15",
+      "createdAt": "2025-09-15T11:23:26.321Z",
+      "updatedAt": "2025-09-15T11:23:26.321Z"
+    }
+  ]
+}

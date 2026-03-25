@@ -1,0 +1,22 @@
+{
+  "users": [
+    {
+      "id": "fa294f90-1e89-4bf4-bf5b-0d1d90b2ceca",
+      "username": "Dimitar",
+      "passwordHash": "$2a$10$qL18f3OGOIFUyIArpsVVLOrAHmqcnta99LSk13CVklbpn.QfJAdO6",
+      "createdAt": "2025-09-15T07:58:07.307Z"
+    },
+    {
+      "id": "27aca536-c5ca-4a70-9906-3d4ebb8fcd84",
+      "username": "Test",
+      "passwordHash": "$2a$10$YLc/qUM1lJYc74nRQ3bLvO7TJVzxqzWChnBtSM0Fw/STrS93IuHQi",
+      "createdAt": "2025-09-15T09:06:40.482Z"
+    },
+    {
+      "id": "458841a2-87dc-4214-a3a5-dc73bfccd47a",
+      "username": "Test_korisnik",
+      "passwordHash": "$2a$10$uqO66oeG9pSGTnhqGqrp7uglN03fSgsavOejzfQUz4gOO2Z4BTCje",
+      "createdAt": "2025-09-15T11:10:02.001Z"
+    }
+  ]
+}
